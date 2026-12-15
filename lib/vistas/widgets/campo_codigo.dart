@@ -4,14 +4,14 @@ class CampoCodigo extends StatelessWidget {
   final String etiqueta;
   final TextEditingController controller;
   final bool oculto;
-  final VoidCallback? alCambiarVisibilidad;
+  final VoidCallback alCambiarVisibilidad;
 
   const CampoCodigo({
     super.key,
     required this.etiqueta,
     required this.controller,
-    this.oculto = true,
-    this.alCambiarVisibilidad,
+    required this.oculto,
+    required this.alCambiarVisibilidad,
   });
 
   @override
@@ -22,14 +22,22 @@ class CampoCodigo extends StatelessWidget {
       obscureText: oculto,
       decoration: InputDecoration(
         labelText: etiqueta,
-        prefixIcon: const Icon(Icons.lock_outline),
-        suffixIcon: alCambiarVisibilidad != null
-            ? IconButton(
-                icon: Icon(oculto ? Icons.visibility : Icons.visibility_off),
-                onPressed: alCambiarVisibilidad,
-              )
-            : null,
-        border: const OutlineInputBorder(),
+        filled: true,
+        fillColor: const Color(0xFFF7F9FD),
+        prefixIcon: const Icon(Icons.lock_outline_rounded),
+        suffixIcon: IconButton(
+          icon: Icon(
+            oculto ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+          ),
+          onPressed: alCambiarVisibilidad,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: Colors.grey.shade300),
+        ),
       ),
     );
   }
